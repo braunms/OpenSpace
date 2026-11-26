@@ -38,12 +38,12 @@ local maps = asset.resource({
 
 asset.onInitialize(function()
   -- Unzip the frontend bundle
-  local destFrontend = frontend .. "frontend"
+  local destFrontend = "./localsync/frontend"
   if not openspace.directoryExists(destFrontend) then
     openspace.unzipFile(frontend .. frontendFile, destFrontend, true)
   end
 
-  local destShowcomposer = showcomposer .. "showcomposer"
+  local destShowcomposer = "./localsync/showcomposer"
   if not openspace.directoryExists(destShowcomposer) then
     openspace.unzipFile(showcomposer .. showcomposerFile, destShowcomposer, true)
   end
@@ -59,14 +59,14 @@ asset.onInitialize(function()
 
   local directories = openspace.propertyValue("Modules.WebGui.Directories")
   directories[#directories + 1] = "gui"
-  directories[#directories + 1] = frontend .. "frontend"
+  directories[#directories + 1] = "./localsync/frontend"
   -- Add user directory for webpanels
   directories[#directories + 1] = "webpanels"
   directories[#directories + 1] = openspace.absPath("${USER_WEBPANELS}")
 
   -- Add user directories for showcompower
   directories[#directories + 1] = "showcomposer"
-  directories[#directories + 1] = showcomposer .. "showcomposer"
+  directories[#directories + 1] = "./localsync/showcomposer"
   directories[#directories + 1] = "showcomposer/hub"
   directories[#directories + 1] = showcomposer .. "showcomposer"
   directories[#directories + 1] = "showcomposer/uploads"

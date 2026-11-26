@@ -283,6 +283,8 @@ void WebGuiModule::startProcess() {
         defaultEndpoint, _port.value(), _address.value(), webSocketPort
     );
 
+    LERROR(std::format("Starting WebGUI Node command: {}", command));
+
     _process = std::make_unique<ghoul::Process>(
         command,
         absPath("${BIN}"),

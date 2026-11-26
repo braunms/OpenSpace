@@ -10,12 +10,12 @@ local backend = asset.resource({
 
 asset.onInitialize(function()
   -- Unzip the server bundle
-  local dest = backend .. "backend"
+  local dest = "./localsync/backend"
   if not openspace.directoryExists(dest) then
     openspace.unzipFile(backend .. "backend.zip", dest, true)
   end
 
   openspace.setPropertyValueSingle(
-    "Modules.WebGui.ServerProcessEntryPoint", backend .. "backend/backend.js"
+    "Modules.WebGui.ServerProcessEntryPoint", "./localsync/backend/backend.js"
   )
 end)
